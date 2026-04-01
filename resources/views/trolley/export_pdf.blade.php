@@ -110,7 +110,7 @@
             // 1. Ambil nama station asli terlebih dahulu
             $rawStation = trim(strtoupper($items->first()->adjust_working_station ?? $station));
             
-            // 2. Terapkan Kamus Singkatan (Mapping)
+            // 2. Terapkan Kamus Singkatan UNTUK JUDUL STATION DI PDF
             $stationMap = [
                 'DASHBOARD SUB-ASSEMBLY LINE 01' => 'DASH SUB-ASSY 01',
                 'DASHBOARD SUB-ASSEMBLY LINE 02' => 'DASH SUB-ASSY 02',
@@ -127,16 +127,40 @@
                 'REAR SUSPENSION SUB-ASSEMBLY LINE 01'  => 'SA FR SUS 02', 
             ];
 
-            // 3. Dapatkan nama pendeknya (atau tetap nama asli jika tidak ada di kamus)
+            // Ini yang akan dicetak sebagai JUDUL di atas kertas (Misal: "FINISHING")
             $shortStation = $stationMap[$rawStation] ?? $rawStation;
             
-            // 4. Buat isi barcode
-            $barcodeText = $shortStation . str_replace(' ', '', strtoupper($namaTrolley));
+            // 3. Kamus Singkatan KHUSUS NOMOR TROLLEY
+            $singkatanTrolley = [
+                'FINISHING'  => 'FIN',
+                'FRONT AXLE' => 'FA',
+                'PANORAMA'   => 'PAN',
+                'RADIATOR'   => 'RAD',
+                'REAR AXLE'  => 'RA'
+            ];
+
+            // Ini yang akan dicetak sebagai teks nomor di sebelah kanan kertas
+            $displayTrolleyName = strtoupper($namaTrolley);
+            
+            // Cek apakah nama trolley diawali dengan nama station yang panjang
+            foreach ($singkatanTrolley as $panjang => $pendek) {
+                if (str_starts_with($displayTrolleyName, $panjang)) {
+                    // Ubah "FINISHING-BT1" menjadi "FIN-BT1", dsb
+                    $displayTrolleyName = substr_replace($displayTrolleyName, $pendek, 0, strlen($panjang));
+                    break;
+                }
+            }
+
+            // 4. BUAT ISI BARCODE (Gabungan Judul Station + Teks Trolley Singkat)
+            $barcodeGabungan = $shortStation . $displayTrolleyName;
+            
+            // Hapus spasi agar garis barcode lebih rapi
+            $barcodeText = str_replace(' ', '', $barcodeGabungan);
             
             // 5. Hitung jumlah header dinamis untuk colspan
             $countHeaders = count($dynamicHeaders);
         @endphp
-
+        
         <table class="header-table">
             <tr>
                 <td style="width: 75%; vertical-align: top;">
@@ -154,8 +178,9 @@
                 <td style="width: 75%;" class="station-trolley-row">
                     <img src="data:image/png;base64,{{ DNS1D::getBarcodePNG($barcodeText, 'C128', 1, 35) }}" alt="barcode" style="max-width: 100%; height: 35px; margin-bottom: 5px;">
                 </td>
+                {{-- Di sini perubahannya: memanggil $displayTrolleyName, bukan $namaTrolley --}}
                 <td style="width: 25%;" class="station-trolley-row trolley-number">
-                    {{ $namaTrolley }}
+                    {{ $displayTrolleyName }}
                 </td>
             </tr>
         </table>
@@ -183,11 +208,10 @@
                         @foreach($dynamicHeaders as $header)
                             @php
                                 // Trik agar teks yang ada di dalam kurung otomatis turun ke bawah (Enter)
-                                // Mengubah spasi+kurung " (" atau kurung saja "(" menjadi "<br>("
                                 $namaHeader = str_replace([' (', '('], ['<br>(', '<br>('], $header->variant_name);
                             @endphp
                             
-                            {{-- Lebar dibagi rata, dan gunakan {!! !!} agar tag <br> bisa terbaca sebagai enter --}}
+                            {{-- Lebar dibagi rata --}}
                             <th style="width: {{ 30 / $countHeaders }}%;">{!! $namaHeader !!}</th>
                         @endforeach
                     </tr>
@@ -206,7 +230,6 @@
                         @if($countHeaders > 0)
                             @foreach($dynamicHeaders as $header)
                                 @php
-                                    // Ambil nilai dari JSON, jika '0' atau '-' atau kosong, tampilkan kosong
                                     $val = $item->getUsageForVariant($header->variant_name);
                                     $displayVal = ($val != '0' && $val != '-' && !empty($val)) ? $val : '';
                                 @endphp

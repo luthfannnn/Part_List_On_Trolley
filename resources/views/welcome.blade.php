@@ -51,17 +51,13 @@
 
 <body class="antialiased font-sans bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 flex flex-col min-h-screen relative overflow-x-hidden">
 
-<div class="absolute top-0 -left-4 w-72 h-72 bg-red-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-<div class="absolute top-0 -right-4 w-72 h-72 bg-rose-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-<div class="absolute -bottom-8 left-20 w-72 h-72 bg-red-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
-
 <div class="flex-grow relative z-10">
     <div class="relative flex flex-col items-center pb-10">
         <div class="w-full max-w-7xl px-6">
 
             <header class="flex flex-col sm:flex-row justify-between items-center py-8 gap-4 animate-header">
                 <div class="flex items-center">
-                    <span class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#C8102E] tracking-tight">
+                    <span class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#00A7E1] tracking-tight">
                         Part List Trolley
                     </span>
                 </div>
@@ -70,18 +66,18 @@
                     <div class="flex items-center gap-3">
                         @auth
                             <a href="{{ url('/dashboard') }}"
-                               class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#C8102E] hover:bg-[#A00D24] shadow-lg shadow-red-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                               class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#00A7E1] hover:bg-[#0082B0] shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-0.5">
                                 Dashboard
                             </a>
                         @else
                             <a href="{{ route('login') }}"
-                               class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#C8102E] hover:bg-[#A00D24] shadow-lg shadow-red-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                               class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#00A7E1] hover:bg-[#0082B0] shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-0.5">
                                 Login
                             </a>
 
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}"
-                                   class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#C8102E] hover:bg-[#A00D24] shadow-lg shadow-red-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                                   class="px-6 py-2.5 rounded-lg font-bold text-white bg-[#00A7E1] hover:bg-[#0082B0] shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-0.5">
                                     Register
                                 </a>
                             @endif
@@ -96,7 +92,7 @@
                     
                     <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-[1.2] animate-load delay-100">
                         Sistem Manajemen<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#C8102E] to-rose-600">Trolley</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00A7E1] to-cyan-500">Trolley</span>
                     </h1>
 
                     <p class="mt-6 text-lg text-slate-600 dark:text-slate-400 leading-relaxed animate-load delay-200">
@@ -110,17 +106,17 @@
                         </div>
                         <div class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 rounded-full font-medium shadow-sm border border-slate-200 dark:border-slate-800">
                             <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                            Multi Brand (ORA & HAVAL)
+                            Multi Brand 
                         </div>
                     </div>
 
                     <div class="mt-10 flex flex-wrap gap-4 items-center animate-load delay-400">
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="px-8 py-3.5 bg-[#C8102E] text-white font-bold rounded-xl shadow-lg shadow-red-500/30 hover:bg-[#A00D24] hover:-translate-y-1 transition-all duration-300">
+                            <a href="{{ url('/dashboard') }}" class="px-8 py-3.5 bg-[#00A7E1] text-white font-bold rounded-xl shadow-lg shadow-sky-500/30 hover:bg-[#0082B0] hover:-translate-y-1 transition-all duration-300">
                                 Masuk ke Dashboard
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="px-8 py-3.5 bg-[#C8102E] text-white font-bold rounded-xl shadow-lg shadow-red-500/30 hover:bg-[#A00D24] hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
+                            <a href="{{ route('login') }}" class="px-8 py-3.5 bg-[#00A7E1] text-white font-bold rounded-xl shadow-lg shadow-sky-500/30 hover:bg-[#0082B0] hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
                                 Login Sistem
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
@@ -144,8 +140,8 @@
                 </div>
 
                 <div class="order-1 lg:order-2 lg:col-span-7 relative group mt-8 lg:mt-0 perspective-1000 pl-0 lg:pl-6 animate-load delay-300">
-                    <div class="absolute -inset-1 bg-gradient-to-tr from-[#C8102E] to-orange-400 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <img src="{{ asset('images/dashboard.png') }}"
+                    <div class="absolute -inset-1 bg-gradient-to-tr from-[#00A7E1] to-cyan-300 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <img src="{{ asset('images/dashboard_preview.png') }}"
                          alt="Dashboard Preview"
                          class="w-full relative rounded-xl shadow-2xl ring-1 ring-slate-200/50 dark:ring-slate-800 transition-transform duration-500 hover:scale-[1.03]">
                 </div>
@@ -164,7 +160,7 @@
                 <div class="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
 
                     <div class="fade-up w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-8 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-2 group" data-delay="100">
-                        <div class="w-14 h-14 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center mb-6 text-[#C8102E] group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-sky-50 dark:bg-sky-900/20 rounded-xl flex items-center justify-center mb-6 text-[#00A7E1] group-hover:scale-110 transition-transform duration-300">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Manajemen Data Master</h3>
@@ -174,7 +170,7 @@
                     </div>
 
                     <div class="fade-up w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-8 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-2 group" data-delay="200">
-                        <div class="w-14 h-14 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center mb-6 text-[#C8102E] group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-sky-50 dark:bg-sky-900/20 rounded-xl flex items-center justify-center mb-6 text-[#00A7E1] group-hover:scale-110 transition-transform duration-300">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Manajemen Trolley</h3>
@@ -184,7 +180,7 @@
                     </div>
 
                     <div class="fade-up w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-8 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-2 group" data-delay="300">
-                        <div class="w-14 h-14 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center mb-6 text-[#C8102E] group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-sky-50 dark:bg-sky-900/20 rounded-xl flex items-center justify-center mb-6 text-[#00A7E1] group-hover:scale-110 transition-transform duration-300">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Struktur Terintegrasi</h3>
@@ -194,7 +190,7 @@
                     </div>
 
                     <div class="fade-up w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-8 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-2 group" data-delay="400">
-                        <div class="w-14 h-14 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center mb-6 text-[#C8102E] group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-sky-50 dark:bg-sky-900/20 rounded-xl flex items-center justify-center mb-6 text-[#00A7E1] group-hover:scale-110 transition-transform duration-300">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Dukungan Multi Brand</h3>
@@ -204,7 +200,7 @@
                     </div>
 
                     <div class="fade-up w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-8 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-2 group" data-delay="500">
-                        <div class="w-14 h-14 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center mb-6 text-[#C8102E] group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-sky-50 dark:bg-sky-900/20 rounded-xl flex items-center justify-center mb-6 text-[#00A7E1] group-hover:scale-110 transition-transform duration-300">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Integrasi Excel</h3>

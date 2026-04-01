@@ -24,7 +24,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div class="flex min-h-screen">
 
     {{-- ================= LEFT SIDE (BRANDING) ================= --}}
-    <div class="hidden lg:flex w-1/2 bg-[#C8102E] items-center justify-center text-white relative">
+    <div class="hidden lg:flex w-1/2 bg-[#00A7E1] items-center justify-center text-white relative">
 
         <div class="text-center px-12">
 
@@ -42,14 +42,14 @@ new #[Layout('layouts.guest')] class extends Component
                 Part List on Trolley
             </h2>
 
-            <p class="text-red-100 text-lg">
+            <p class="text-sky-100 text-lg">
                 PT Inchcape Indomobil Energi Baru
             </p>
 
             <div class="mt-6 mx-auto w-24 h-1 bg-white/40 rounded-full"></div>
         </div>
 
-        <div class="absolute bottom-6 text-center w-full text-red-200 text-sm">
+        <div class="absolute bottom-6 text-center w-full text-sky-200 text-sm">
             &copy; {{ date('Y') }} Integrated Logistics 
         </div>
     </div>
@@ -81,8 +81,8 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="form.email"
                                    id="email"
                                    type="email"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
-                                   placeholder="user@company.co.id"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
+                                   placeholder="Masukkan email"
                                    required autofocus>
 
                             {{-- ICON EMAIL (FIXED) --}}
@@ -106,7 +106,7 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="form.password"
                                    id="password"
                                    type="password"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
                                    placeholder="Masukkan password"
                                    required>
 
@@ -126,16 +126,9 @@ new #[Layout('layouts.guest')] class extends Component
 
                     {{-- REMEMBER --}}
                     <div class="flex items-center justify-between">
-                        <!-- <label class="flex items-center text-sm text-gray-600">
-                            <input wire:model="form.remember"
-                                   type="checkbox"
-                                   class="rounded border-gray-300 text-[#C8102E] focus:ring-[#C8102E] mr-2">
-                            Remember me
-                        </label> -->
-
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}"
-                               class="text-sm text-[#C8102E] hover:underline">
+                               class="text-sm text-[#00A7E1] hover:underline">
                                 Daftar
                             </a>
                         @endif
@@ -146,8 +139,8 @@ new #[Layout('layouts.guest')] class extends Component
                     <button type="submit"
                             wire:loading.attr="disabled"
                             class="w-full h-12 text-lg font-semibold text-white
-                                   bg-[#C8102E] rounded-lg shadow-md
-                                   hover:bg-[#A00D25] transition
+                                   bg-[#00A7E1] rounded-lg shadow-md
+                                   hover:bg-[#0082B0] transition
                                    flex items-center justify-center gap-2">
 
                         <svg wire:loading class="animate-spin h-5 w-5"

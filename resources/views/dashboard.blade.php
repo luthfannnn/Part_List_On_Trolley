@@ -28,14 +28,14 @@
                 <ul class="flex flex-wrap -mb-px text-sm font-medium text-center">
                     <li class="mr-2">
                         <a href="{{ route('dashboard') }}" 
-                           class="inline-block p-4 border-b-2 rounded-t-lg {{ !$activeBrand ? 'text-red-600 border-red-600 active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
+                           class="inline-block p-4 border-b-2 rounded-t-lg {{ !$activeBrand ? 'text-[#00A7E1] border-[#00A7E1] active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
                             Semua Kendaraan
                         </a>
                     </li>
                     @foreach($brands as $br)
                     <li class="mr-2">
                         <a href="{{ route('dashboard', ['brand' => $br->name]) }}" 
-                           class="inline-block p-4 border-b-2 rounded-t-lg {{ $activeBrand == $br->name ? 'text-red-600 border-red-600 active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
+                           class="inline-block p-4 border-b-2 rounded-t-lg {{ $activeBrand == $br->name ? 'text-[#00A7E1] border-[#00A7E1] active' : 'border-transparent hover:text-gray-600 hover:border-gray-300' }}">
                             {{ $br->name }}
                         </a>
                     </li>
@@ -46,17 +46,17 @@
             {{-- STATS CARDS --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 
-                {{-- CARD TOTAL PARTS --}}
-                <div class="group relative overflow-hidden bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-red-200">
-                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-red-50 rounded-full blur-2xl opacity-60 group-hover:bg-red-100 transition-colors duration-500"></div>
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-red-400"></div>
+                {{-- CARD TOTAL PARTS (Telah diubah ke Biru) --}}
+                <div class="group relative overflow-hidden bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-sky-200">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-sky-50 rounded-full blur-2xl opacity-60 group-hover:bg-sky-100 transition-colors duration-500"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#00A7E1] to-sky-400"></div>
                     <div class="relative z-10 flex items-center justify-between">
                         <div>
                             <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Total Parts</p>
                             <h3 class="text-4xl font-black text-gray-900 tracking-tight">{{ number_format($totalParts) }}</h3>
                         </div>
-                        <div class="p-3 bg-red-50 rounded-2xl border border-red-100 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+                        <div class="p-3 bg-sky-50 rounded-2xl border border-sky-100 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[#00A7E1]" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M18.5 7h-13c-1.4 0-2.6.9-2.9 2.2L1.1 14.7c-.1.3-.1.6-.1 1V20c0 .6.4 1 1 1h1.5c.6 0 1-.4 1-1v-1h15v1c0 .6.4 1 1 1H22c.6 0 1-.4 1-1v-4.3c0-.3 0-.6-.1-1l-1.5-5.5C21.1 7.9 19.9 7 18.5 7zm-12.2 2h11.4l.8 3H5.5l.8-3zm-1.8 7.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm15 0c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/>
                             </svg>
                         </div>
@@ -106,10 +106,10 @@
                 <div class="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 h-full">
                     <div class="flex items-center justify-between mb-8 border-b border-gray-50 pb-4">
                         <h4 class="font-bold text-lg text-gray-800">Brand Distribution Analysis</h4>
-                        <span class="text-xs bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-full text-emerald-600 font-bold uppercase tracking-wide flex items-center gap-2">
+                        <!-- <span class="text-xs bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-full text-emerald-600 font-bold uppercase tracking-wide flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             Real-time
-                        </span>
+                        </span> -->
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -138,7 +138,6 @@
                                 <div class="p-4 rounded-2xl bg-white border border-gray-100 shadow-sm transition-all hover:shadow-md">
                                     <div class="flex justify-between items-center mb-3">
                                         <div class="flex items-center gap-2">
-                                            {{-- Dot warna menggunakan inline style --}}
                                             <span class="w-3 h-3 rounded-full" style="background-color: {{ $currentColor }}"></span>
                                             <span class="text-sm font-bold text-gray-700">{{ $brName }}</span>
                                         </div>
@@ -148,7 +147,6 @@
                                         </div>
                                     </div>
                                     <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                                        {{-- Progress Bar menggunakan inline style agar PASTI muncul --}}
                                         <div class="h-2 rounded-full transition-all duration-1000" 
                                              style="width: {{ $percentage }}%; background-color: {{ $currentColor }};">
                                         </div>
@@ -160,7 +158,7 @@
                             @endforelse
                         </div>
                     </div>
-                </div> {{-- <-- INI TAG PENUTUP YANG SEBELUMNYA HILANG --}}
+                </div>
 
                 {{-- RIGHT: RECENT ACTIVITY --}}
                 <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 h-full">
@@ -172,35 +170,26 @@
                         <ul role="list" class="-mb-8">
                             @forelse($recentActivities as $index => $activity)
                             @php
-                                // LOGIKA PENENTUAN STATUS AKTIVITAS (URUTANNYA SANGAT PENTING)
-                                
-                                // 1. Cek apakah ini aksi HAPUS?
                                 $isDeleted = !is_null($activity->deleted_at);
                                 
-                                // 2. Cek apakah ini aksi EDIT?
-                                // Syarat Edit: BUKAN data yang dihapus, DAN waktu update beda dengan waktu create
                                 $isEdited = false;
                                 if (!$isDeleted && $activity->created_at && $activity->updated_at) {
                                     $isEdited = $activity->created_at->format('Y-m-d H:i:s') !== $activity->updated_at->format('Y-m-d H:i:s');
                                 }
 
-                                // 3. Tentukan Tampilan Ikon & Teks berdasarkan hasil di atas
                                 if ($isDeleted) {
-                                    // TAMPILAN JIKA DIHAPUS (MERAH)
-                                    $iconBg = 'bg-red-50 text-red-500 ring-red-50';
+                                    $iconBg = 'bg-red-50 text-red-500 ring-red-50'; // Tetap merah karena standar UX untuk aksi Delete
                                     $actionText = 'Deleted Part';
                                     $timeDisplay = $activity->deleted_at->diffForHumans();
                                     $iconSvg = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />';
                                     $textClass = 'line-through text-gray-400';
                                 } elseif ($isEdited) {
-                                    // TAMPILAN JIKA DIEDIT (KUNING)
                                     $iconBg = 'bg-amber-50 text-amber-500 ring-amber-50';
                                     $actionText = 'Updated Part';
                                     $timeDisplay = $activity->updated_at->diffForHumans();
                                     $iconSvg = '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />';
                                     $textClass = 'text-gray-900';
                                 } else {
-                                    // TAMPILAN JIKA BARU (HIJAU)
                                     $iconBg = 'bg-emerald-50 text-emerald-500 ring-emerald-50';
                                     $actionText = 'New Part';
                                     $timeDisplay = $activity->created_at ? $activity->created_at->diffForHumans() : 'Just now';
@@ -317,12 +306,12 @@
                     </div>
                 </div>
                 
-                {{-- LOOPING PERTAMA: KATEGORI LINE (Misal: Assembly Line, Chassis Line) --}}
+                {{-- LOOPING PERTAMA: KATEGORI LINE --}}
                 @forelse($stationTrolleys as $categoryName => $stations)
                     <div class="mb-14 last:mb-0">
-                        {{-- Judul Kategori (Dibuat lebih elegan & tegas) --}}
+                        {{-- Judul Kategori (Telah diubah ke Biru) --}}
                         <div class="flex items-center gap-3 mb-6">
-                            <div class="h-8 w-1.5 bg-[#C8102E] rounded-full"></div>
+                            <div class="h-8 w-1.5 bg-[#00A7E1] rounded-full"></div>
                             <h5 class="font-extrabold text-gray-800 text-lg uppercase tracking-wider">{{ $categoryName }}</h5>
                             <div class="h-px bg-gray-200 flex-grow ml-4"></div>
                         </div>
@@ -341,7 +330,6 @@
                                         <h5 class="font-bold text-gray-800 text-sm leading-snug group-hover:text-blue-700 transition-colors">{{ $station }}</h5>
                                     </div>
 
-                                    {{-- KEMBALIKAN LOGIKA PENGHITUNG TIPE TROLLEY --}}
                                     @php
                                         $btCount = $trolleys->filter(fn($t) => str_contains($t->nomor_trolley, 'BT'))->count();
                                         $ftCount = $trolleys->filter(fn($t) => str_contains($t->nomor_trolley, 'FT'))->count();
@@ -408,7 +396,7 @@
                 options: {
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { display: false }, // Legend dipindah ke samping custom HTML
+                        legend: { display: false }, 
                         tooltip: {
                             backgroundColor: 'rgba(255, 255, 255, 0.9)', titleColor: '#1F2937', bodyColor: '#1F2937',
                             borderColor: '#F3F4F6', borderWidth: 1, padding: 12, usePointStyle: true,

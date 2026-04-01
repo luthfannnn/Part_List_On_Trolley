@@ -108,10 +108,14 @@ class TrolleyController extends Controller
         
         if ($trolley) {
             $query->where('nomor_trolley', $trolley);
-            $namaFile = 'Trolley_' . $brand . '_' . $trolley . '.xls';
+            // Ganti '/' dan '\' dengan '-' khusus untuk nama file
+            $safeTrolley = str_replace(['/', '\\'], '-', $trolley);
+            $namaFile = 'Trolley_' . $brand . '_' . $safeTrolley . '.xls';
         } else {
             $namaStation = $station ? $station : 'All_Station';
-            $namaFile = 'All_Trolley_' . $brand . '_' . $namaStation . '.xls';
+            // Ganti '/' dan '\' dengan '-' khusus untuk nama file
+            $safeStation = str_replace(['/', '\\'], '-', $namaStation);
+            $namaFile = 'All_Trolley_' . $brand . '_' . $safeStation . '.xls';
         }
 
         $dataTrolley = $query->orderBy('nomor_trolley', 'asc')->get()->groupBy('nomor_trolley');
@@ -138,10 +142,14 @@ class TrolleyController extends Controller
 
         if ($trolley) {
             $query->where('nomor_trolley', $trolley);
-            $namaFile = 'Trolley_' . $brand . '_' . $trolley . '.pdf';
+            // Ganti '/' dan '\' dengan '-' khusus untuk nama file
+            $safeTrolley = str_replace(['/', '\\'], '-', $trolley);
+            $namaFile = 'Trolley_' . $brand . '_' . $safeTrolley . '.pdf';
         } else {
             $namaStation = $station ? $station : 'All_Station';
-            $namaFile = 'All_Trolley_' . $brand . '_' . $namaStation . '.pdf';
+            // Ganti '/' dan '\' dengan '-' khusus untuk nama file
+            $safeStation = str_replace(['/', '\\'], '-', $namaStation);
+            $namaFile = 'All_Trolley_' . $brand . '_' . $safeStation . '.pdf';
         }
 
         $dataTrolley = $query->orderBy('nomor_trolley', 'asc')->get()->groupBy('nomor_trolley');

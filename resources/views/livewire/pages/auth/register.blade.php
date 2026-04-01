@@ -36,7 +36,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div class="flex min-h-screen">
 
     {{-- ================= LEFT SIDE (BRANDING) ================= --}}
-    <div class="hidden lg:flex w-1/2 bg-[#C8102E] items-center justify-center text-white relative">
+    <div class="hidden lg:flex w-1/2 bg-[#00A7E1] items-center justify-center text-white relative">
 
         <div class="text-center px-12">
 
@@ -51,17 +51,17 @@ new #[Layout('layouts.guest')] class extends Component
             </div>
 
             <h2 class="text-5xl font-bold mb-5">
-                Inventory Dashboard
+                Part List on Trolley
             </h2>
 
-            <p class="text-red-100 text-lg">
+            <p class="text-sky-100 text-lg">
                 PT Inchcape Indomobil Energi Baru
             </p>
 
             <div class="mt-6 mx-auto w-24 h-1 bg-white/40 rounded-full"></div>
         </div>
 
-        <div class="absolute bottom-6 text-center w-full text-red-200 text-sm">
+        <div class="absolute bottom-6 text-center w-full text-sky-200 text-sm">
             &copy; {{ date('Y') }} Integrated Logistics System
         </div>
     </div>
@@ -91,7 +91,7 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="name"
                                    id="name"
                                    type="text"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
                                    placeholder="Nama lengkap"
                                    required autofocus>
 
@@ -116,7 +116,7 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="email"
                                    id="email"
                                    type="email"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
                                    placeholder="user@company.co.id"
                                    required>
 
@@ -140,7 +140,7 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="password"
                                    id="password"
                                    type="password"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
                                    placeholder="Masukkan password"
                                    required>
 
@@ -164,7 +164,7 @@ new #[Layout('layouts.guest')] class extends Component
                             <input wire:model="password_confirmation"
                                    id="password_confirmation"
                                    type="password"
-                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E]"
+                                   class="w-full h-12 pl-12 pr-4 border border-gray-300 rounded-lg shadow-sm focus:border-[#00A7E1] focus:ring-[#00A7E1]"
                                    placeholder="Ulangi password"
                                    required>
 
@@ -184,7 +184,7 @@ new #[Layout('layouts.guest')] class extends Component
                     <div class="flex items-center justify-between pt-2">
                         <a href="{{ route('login') }}"
                            wire:navigate
-                           class="text-sm text-[#C8102E] hover:underline">
+                           class="text-sm text-[#00A7E1] hover:underline">
                             Sudah punya akun?
                         </a>
                     </div>
@@ -193,8 +193,8 @@ new #[Layout('layouts.guest')] class extends Component
                     {{-- BUTTON --}}
                     <button type="submit"
                             class="w-full h-12 text-lg font-semibold text-white
-                                   bg-[#C8102E] rounded-lg shadow-md
-                                   hover:bg-[#A00D25] transition">
+                                   bg-[#00A7E1] rounded-lg shadow-md
+                                   hover:bg-[#0082B0] transition">
                         Daftar
                     </button>
 
