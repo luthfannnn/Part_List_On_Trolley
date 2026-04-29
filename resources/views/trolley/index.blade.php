@@ -139,7 +139,7 @@
                         <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Type</th>
                         <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">QTY IN TROLLEY</th>
                         
-                        {{-- CEK APAKAH ADA MODEL, LALU BUAT COLSPAN SESUAI JUMLAH MODELNYA --}}
+                        
                         @php $countHeaders = count($dynamicHeaders); @endphp
                         @if($countHeaders > 0)
                             <th colspan="{{ $countHeaders }}" class="px-4 py-2 border-b text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Part Usage / Unit</th>
@@ -148,7 +148,7 @@
                         @endif
                     </tr>
                     
-                    {{-- LOOPING HEADER DINAMIS --}}
+                    
                     @if($countHeaders > 0)
                         <tr>
                             @foreach($dynamicHeaders as $header)
@@ -166,7 +166,6 @@
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->packaging_type }}</td>
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->qty_in_trolley }}</td>
                             
-                            {{-- LOOPING ISI/VALUE DINAMIS DARI JSON --}}
                             @if($countHeaders > 0)
                                 @foreach($dynamicHeaders as $header)
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">

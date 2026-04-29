@@ -28,42 +28,35 @@
         @endphp
 
         <thead>
-            {{-- BARIS 1: Judul Kiri (5 Kolom), Logo Kanan (Sisa Kolom) --}}
+            
             <tr>
                 <td colspan="5" style="font-size: 18px; font-weight: bold; vertical-align: middle;">
                     PART LIST ON TROLLEY
                 </td>
-                {{-- Logo mentok kanan dengan ukuran lebih besar, hitung colspan sisa --}}
                 <td colspan="{{ $countHeaders > 0 ? $countHeaders : 1 }}" align="right" style="text-align: right; vertical-align: middle;">
                     <img src="{{ public_path('images/logo_export.png') }}" height="85" />
                 </td>
             </tr>
             
-            {{-- BARIS 2: Nama Station (Ditambah 1ST) --}}
             <tr>
                 <td colspan="{{ 5 + ($countHeaders > 0 ? $countHeaders : 1) }}" style="font-size: 10px; font-weight: bold; vertical-align: top;">
                     1ST {{ $shortStation }}
                 </td>
             </tr>
             
-            {{-- BARIS 3: Spasi Kosong --}}
             <tr>
                 <td colspan="{{ 5 + ($countHeaders > 0 ? $countHeaders : 1) }}"></td>
             </tr>
 
-            {{-- BARIS 4: Kombinasi Kiri (Teks Menyatu) & Kanan (Nomor Troli Asli) --}}
             <tr>
-                {{-- KIRI: Menampilkan 1ST + Nama Station + Nomor Troli tanpa spasi --}}
                 <td colspan="4" style="font-size: 14px; font-weight: bold; border-bottom: 2px solid #000000; vertical-align: bottom;">
                     1ST {{ str_replace(' ', '', $shortStation) }}{{ str_replace(' ', '', $trolleyNumber) }}
                 </td>
-                {{-- KANAN: Menampilkan Nomor Troli ASLI dengan spasi --}}
                 <td colspan="{{ 1 + ($countHeaders > 0 ? $countHeaders : 1) }}" align="right" style="font-size: 14px; font-weight: bold; text-align: right; border-bottom: 2px solid #000000; vertical-align: bottom;">
                     {{ $trolleyNumber }}
                 </td>
             </tr>
             
-            {{-- BARIS 5 & 6: Header Kolom Tabel --}}
             <tr>
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">PART NUMBER</th>
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">PART NAME</th>
@@ -71,11 +64,9 @@
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">TYPE</th>
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">QTY IN TROLLEY</th>
                 
-                {{-- COLSPAN DINAMIS SESUAI JUMLAH MODEL --}}
                 <th colspan="{{ $countHeaders > 0 ? $countHeaders : 1 }}" style="border: 1px solid #000000; font-weight: bold; text-align: center;">Part Usage / Unit</th>
             </tr>
-            
-            {{-- LOOPING NAMA MODEL (HEADER DINAMIS) --}}
+        
             <tr>
                 @if($countHeaders > 0)
                     @foreach($dynamicHeaders as $header)
@@ -89,7 +80,6 @@
             </tr>
         </thead>
         <tbody>
-            {{-- Looping per Part Item di dalam Trolley ini --}}
             @foreach ($items as $item)
                 <tr>
                     <td style="border: 1px solid #000000; vertical-align: middle;">{{ $item->part_number }}</td>
@@ -98,7 +88,6 @@
                     <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->packaging_type }}</td>
                     <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->qty_in_trolley }}</td> {{-- <-- UBAH DI SINI --}}
                     
-                    {{-- LOOPING DATA KAPASITAS DARI JSON --}}
                     @if($countHeaders > 0)
                         @foreach($dynamicHeaders as $header)
                             @php
@@ -113,7 +102,6 @@
                 </tr>
             @endforeach
 
-            {{-- Menambahkan Jarak/Spasi antar Trolley (2 Baris kosong) --}}
             <tr><td colspan="{{ 5 + ($countHeaders > 0 ? $countHeaders : 1) }}"></td></tr>
             <tr><td colspan="{{ 5 + ($countHeaders > 0 ? $countHeaders : 1) }}"></td></tr>
         </tbody>

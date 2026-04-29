@@ -3,11 +3,11 @@
         Data Master {{ $activeBrand }}
     </x-slot>
 
-    {{-- TAMBAHAN: Library TomSelect CSS & JS untuk Dropdown Canggih --}}
+    
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
     <style>
-        /* CSS Tambahan agar TomSelect menyatu dengan desain Tailwind kamu & Icon SVG tidak tumpang tindih */
+        
         .ts-control {
             padding-left: 2.5rem !important; 
             padding-right: 0.75rem !important; 
@@ -27,15 +27,15 @@
             border-radius: 0.5rem !important;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
             font-size: 0.875rem !important;
-            z-index: 9999 !important; /* Memastikan opsi selalu di atas elemen lain */
+            z-index: 9999 !important; 
         }
 
-        /* BARU: Memanjangkan list dropdown ke bawah mentok (60% tinggi layar) */
+        
         .ts-dropdown .ts-dropdown-content {
             max-height: 60vh !important; 
         }
 
-        /* GANTI WARNA FOKUS JADI MERAH GWM (#C8102E) */
+        
         .ts-wrapper.focus .ts-control,
         .ts-control.focus, 
         .ts-control:focus-within {
@@ -44,17 +44,17 @@
             box-shadow: 0 0 0 1px #C8102E !important; 
         }
 
-        /* GANTI WARNA SAAT OPSI DISOROT/DI-HOVER DI DALAM DROPDOWN JADI MERAH */
+        
         .ts-dropdown .option.active, 
         .ts-dropdown .option:hover {
-            background-color: #fef2f2 !important; /* Background merah super tipis */
-            color: #C8102E !important; /* Teks merah GWM */
+            background-color: #fef2f2 !important; 
+            color: #C8102E !important; 
         }
     </style>
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
         
-        {{-- TAB NAVIGASI PINDAH KE SINI (Di luar form dan di atas header) --}}
+        
         <div class="flex space-x-2 mb-6 border-b border-gray-200 w-full overflow-x-auto">
             @foreach($brands as $br)
                 <a href="{{ route('data-master.index', ['brand' => $br->name]) }}" 
@@ -63,14 +63,14 @@
                 </a>
             @endforeach
             
-            {{-- Tombol Tambah Brand Baru --}}
+            
             <button type="button" onclick="document.getElementById('modal-manage-brands').classList.remove('hidden')" class="px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-transparent hover:text-blue-800 transition-colors flex items-center">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 Tambah Brand
             </button>
         </div>
 
-        {{-- Header Section: Title & Actions --}}
+        
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Daftar Part Number</h2>
@@ -79,11 +79,11 @@
             
             <div class="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full lg:w-auto">
     
-                {{-- 1. Form Upload CSV --}}
+                
                 <form action="{{ route('data-master.import') }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2 bg-white p-1 rounded-lg border border-gray-200 shrink-0">
                     @csrf
                     
-                    {{-- TAMBAHAN: Input hidden agar sistem tahu file ini diupload untuk brand apa --}}
+                    
                     <input type="hidden" name="car_brand" value="{{ $activeBrand }}">
 
                     <input type="file" name="file_excel" id="file-upload-input" required accept=".csv" 
@@ -95,23 +95,23 @@
                     </button>
                 </form>
 
-    {{-- 2. Tombol Tambah Data (Main Action) --}}
+    
     <a href="{{ route('data-master.create', ['brand' => $activeBrand]) }}" class="bg-blue-600 text-white px-4 py-1.5 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors flex items-center shrink-0 whitespace-nowrap shadow-sm">
         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
         Tambah Data
     </a>
 
-    {{-- 3. Dropdown Kebab Menu (Titik Tiga) --}}
+    
     <div class="relative shrink-0" x-data="{ open: false }" @click.away="open = false">
         
-        {{-- Tombol Pemicu Menu --}}
+        
         <button @click="open = !open" type="button" class="p-2 bg-white border border-gray-200 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 shadow-sm" title="Opsi Lainnya">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
             </svg>
         </button>
 
-        {{-- Isi Dropdown --}}
+        
         <div x-show="open" 
              x-transition:enter="transition ease-out duration-100" 
              x-transition:enter-start="transform opacity-0 scale-95" 
@@ -122,7 +122,7 @@
              class="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 z-50 overflow-hidden" 
              style="display: none;">
 
-             {{-- Tombol Kelola Model Kendaraan --}}
+             
 <button type="button" @click="open = false; document.getElementById('modal-manage-models').classList.remove('hidden')" class="w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors flex items-center border-b border-gray-100">
     <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -131,7 +131,7 @@
     Kelola Model Kendaraan
 </button>
 
-             {{-- Tombol Download Template CSV --}}
+             
 <a href="{{ route('data-master.template', ['brand' => $activeBrand]) }}" class="w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-green-600 transition-colors flex items-center border-b border-gray-100">
     <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
@@ -139,7 +139,7 @@
     Download Template CSV
 </a>
             
-            {{-- Form Hapus Semua Data --}}
+            
             <form action="{{ route('data-master.destroy-all') }}" method="POST" onsubmit="return confirm('PERINGATAN! Yakin ingin menghapus SEMUA data untuk Kendaraan {{ $activeBrand }}? Tindakan ini tidak dapat dibatalkan!');">
                 @csrf
                 @method('DELETE')
@@ -156,9 +156,9 @@
 </div>
         </div>
 
-        {{-- Alert Messages Container --}}
+        
         <div id="alert-wrapper" class="flex flex-col gap-3 mb-4">
-            {{-- Alert Success --}}
+            
             @if(session('success'))
                 <div id="alert-success" class="px-4 py-3 bg-green-50 text-green-700 rounded-lg border border-green-200 text-sm font-medium flex items-center transition-opacity duration-500">
                     <svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -166,7 +166,7 @@
                 </div>
             @endif
 
-            {{-- Alert Error --}}
+            
             @if(session('error'))
                 <div id="alert-error" class="px-4 py-3 bg-red-50 text-red-700 rounded-lg border border-red-200 text-sm font-medium flex items-center transition-opacity duration-500">
                     <svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -174,7 +174,7 @@
                 </div>
             @endif
 
-            {{-- Alert Error Validasi Laravel (BARU) --}}
+            
             @if($errors->any())
                 <div id="alert-validation" class="px-4 py-3 bg-red-50 text-red-700 rounded-lg border border-red-200 text-sm font-medium flex flex-col gap-1 transition-opacity duration-500">
                     @foreach($errors->all() as $error)
@@ -202,17 +202,17 @@
             <form id="filter-form" action="{{ route('data-master.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                 <input type="hidden" name="brand" value="{{ $activeBrand }}">
                 
-                {{-- Input Pencarian --}}
+                
                 <div class="relative flex-grow">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </div>
-                    {{-- FOCUS COLOR MERAH GWM DITERAPKAN DI SINI --}}
+                    
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari Part Number atau Nama..." 
                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-[#C8102E] focus:border-[#C8102E] sm:text-sm transition-colors shadow-sm">
                 </div>
 
-                {{-- Dropdown Station --}}
+                
 <div class="relative flex-grow">
     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
@@ -227,7 +227,7 @@
     </select>
 </div>
 
-                {{-- Dropdown Trolley --}}
+                
                 <div class="relative flex-grow">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
                         <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
@@ -255,7 +255,7 @@
             </form>
         </div>
 
-        {{-- Tabel Data --}}
+        
         <div class="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-100">
@@ -267,19 +267,19 @@
                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Type</th>
                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">QTY IN TROLLEY</th>
                         
-                        {{-- PERUBAHAN: Looping Header Secara Dinamis (DIBUAT DUA BARIS) --}}
+                        
 @if(isset($dynamicHeaders) && count($dynamicHeaders) > 0)
     @foreach($dynamicHeaders as $header)
         <th class="px-4 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider whitespace-nowrap">
             @php
-                // Memecah nama varian berdasarkan tanda kurung buka '('
+                
                 $parts = explode('(', $header->variant_name, 2);
             @endphp
             
-            {{-- Bagian Atas (Contoh: ES11) --}}
+            
             <span class="block">{{ trim($parts[0]) }}</span>
             
-            {{-- Bagian Bawah (Contoh: (8T/1Y/9C) ) --}}
+            
             @if(isset($parts[1]))
                 <span class="block text-[10.5px] text-gray-500 mt-0.5 tracking-normal">({{ trim($parts[1]) }}</span>
             @endif
@@ -306,7 +306,6 @@
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 text-center">{{ $item->qty_in_trolley }}</td>
                             
-                            {{-- LOOPING VALUE DINAMIS --}}
                             @if(isset($dynamicHeaders) && count($dynamicHeaders) > 0)
                                 @foreach($dynamicHeaders as $header)
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
@@ -320,7 +319,6 @@
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{{ $item->adjust_working_station }}</td>
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-blue-700 font-bold bg-blue-50">{{ $item->nomor_trolley }}</td>
                             
-                            {{-- TOMBOL AKSI --}}
                             <td class="px-4 py-3 whitespace-nowrap text-center text-sm space-x-1">
                                 <button onclick="document.getElementById('modal-{{ $item->id }}').classList.remove('hidden')" 
                                         class="text-blue-600 bg-blue-50 p-1.5 rounded-md hover:bg-blue-100 hover:text-blue-800 transition-colors inline-flex items-center" title="Detail">

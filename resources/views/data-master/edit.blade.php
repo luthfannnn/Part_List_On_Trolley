@@ -12,7 +12,7 @@
             @csrf
             @method('PUT')
             
-            {{-- BAGIAN DATA STATIS UTAMA --}}
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 @php
                     $fields = [
@@ -35,7 +35,6 @@
                     </div>
                 @endforeach
 
-                {{-- 🔥 SPECIAL: STATION --}}
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">
                         Adjust Working Station
@@ -50,7 +49,6 @@
                     </select>
                 </div>
 
-                {{-- 🔥 SPECIAL: TROLLEY --}}
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">
                         Nomor Trolley
@@ -67,7 +65,6 @@
 
             </div>
 
-            {{-- BAGIAN DINAMIS --}}
             <div class="mb-6 p-5 bg-gray-50 rounded-lg border border-gray-200">
                 <h4 class="text-sm font-bold text-gray-700 mb-4 border-b border-gray-200 pb-2">
                     Kapasitas Model Kendaraan (Dinamis)

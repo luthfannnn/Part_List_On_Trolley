@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <style>
-        /* Animasi Scroll (Fitur Section) */
+        
         .fade-up {
             opacity: 0;
             transform: translateY(40px);
@@ -21,7 +21,6 @@
             transform: translateY(0);
         }
 
-        /* Animasi Page Load (Hero Section) */
         @keyframes fadeInDown {
             0% { opacity: 0; transform: translateY(-30px); }
             100% { opacity: 1; transform: translateY(0); }
@@ -40,7 +39,7 @@
             opacity: 0;
         }
 
-        /* Delay untuk animasi beruntun */
+        
         .delay-100 { animation-delay: 0.1s; }
         .delay-200 { animation-delay: 0.2s; }
         .delay-300 { animation-delay: 0.3s; }
@@ -132,8 +131,8 @@
                         </p>
                         <div class="flex items-center gap-8">
                             <img src="{{ asset('images/logo_inchcape.jpg') }}" class="max-h-7 md:max-h-8 w-auto object-contain mix-blend-multiply dark:mix-blend-normal" alt="Inchcape">
-                            <img src="{{ asset('images/logo_indomobil.png') }}" class="max-h-7 md:max-h-8 w-auto object-contain mix-blend-multiply dark:mix-blend-normal" alt="Indomobil">
-                            <img src="{{ asset('images/logo_gwm.jpg') }}" class="max-h-7 md:max-h-8 w-auto object-contain mix-blend-multiply dark:mix-blend-normal" alt="GWM">
+                            <!-- <img src="{{ asset('images/logo_indomobil.png') }}" class="max-h-7 md:max-h-8 w-auto object-contain mix-blend-multiply dark:mix-blend-normal" alt="Indomobil">
+                            <img src="{{ asset('images/logo_gwm.jpg') }}" class="max-h-7 md:max-h-8 w-auto object-contain mix-blend-multiply dark:mix-blend-normal" alt="GWM"> -->
                         </div>
                     </div>
 
@@ -221,7 +220,7 @@
             <span class="font-bold text-slate-700 dark:text-slate-300">Inventory Dashboard</span>
         </div>
         <div>
-            © {{ date('Y') }} PT Inchcape Indomobil Energi Baru. All rights reserved.
+            © {{ date('Y') }} PT Inchcape Indonesia. All rights reserved.
         </div>
     </div>
 </footer>
