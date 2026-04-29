@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class CarVariantController extends Controller
 {
-    // Menyimpan nama model baru (contoh: "8T", "Jolion")
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -23,7 +23,7 @@ class CarVariantController extends Controller
         return back()->with('success', 'Model Kendaraan berhasil ditambahkan!');
     }
 
-    // Menghapus nama model
+    
     public function destroy($id)
     {
         $variant = CarVariant::findOrFail($id);

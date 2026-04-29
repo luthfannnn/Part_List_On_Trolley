@@ -265,7 +265,7 @@
                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Part Name</th>
                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Rack</th>
                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Type</th>
-                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Box Qty</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">QTY IN TROLLEY</th>
                         
                         {{-- PERUBAHAN: Looping Header Secara Dinamis (DIBUAT DUA BARIS) --}}
 @if(isset($dynamicHeaders) && count($dynamicHeaders) > 0)
@@ -304,7 +304,7 @@
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
                                 <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs font-medium">{{ $item->packaging_type }}</span>
                             </td>
-                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 text-center">{{ $item->box_qty }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 text-center">{{ $item->qty_in_trolley }}</td>
                             
                             {{-- LOOPING VALUE DINAMIS --}}
                             @if(isset($dynamicHeaders) && count($dynamicHeaders) > 0)
@@ -592,41 +592,40 @@
                 });
             }
 
-            // ==========================================
-            // LOGIKA DROPDOWN TOMSELECT
-            // ==========================================
+            
             const stationSelect = document.getElementById('filter-station');
             const trolleySelect = document.getElementById('filter-trolley');
             const brandInput = document.querySelector('input[name="brand"]');
 
             if (stationSelect && trolleySelect) {
                 
-                // 1. Inisialisasi TomSelect untuk Station
                 let tomStation = new TomSelect(stationSelect, {
                     create: false,
                     allowEmptyOption: true,
-                    dropdownParent: 'body' // Paksa render dropdown bebas ke body, pasti ke bawah
+                    dropdownParent: 'body' 
                 });
 
-                // 2. Inisialisasi TomSelect untuk Trolley
+                
                 let tomTrolley = new TomSelect(trolleySelect, {
                     create: false,
                     allowEmptyOption: true,
-                    dropdownParent: 'body' // Paksa render dropdown bebas ke body, pasti ke bawah
+                    dropdownParent: 'body' 
                 });
 
-                // 3. Event Listener ditaruh pada "tomStation"
+                
                 tomStation.on('change', function(value) {
                     const station = value;
                     const brand = brandInput ? brandInput.value : 'ORA';
 
-                    // Tampilkan text loading
                     tomTrolley.clear();
                     tomTrolley.clearOptions();
                     tomTrolley.addOption({value: '', text: 'Loading data...'});
                     tomTrolley.setValue('');
 
-                    fetch(`/data-master/get-trolleys?brand=${brand}&station=${station}`)
+                    const safeBrand = encodeURIComponent(brand);
+                    const safeStation = encodeURIComponent(station);
+
+                    fetch(`/data-master/get-trolleys?brand=${safeBrand}&station=${safeStation}`)
                         .then(response => response.json())
                         .then(data => {
                             tomTrolley.clear();
@@ -639,7 +638,7 @@
                                     text: `${item.nomor_trolley} (${item.total_item} item)`
                                 });
                             });
-                            tomTrolley.setValue(''); // Reset nilai ke default
+                            tomTrolley.setValue(''); 
                         })
                         .catch(error => {
                             console.error('Terjadi kesalahan:', error);

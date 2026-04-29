@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('car_variants', function (Blueprint $table) {
             $table->id();
-            $table->string('brand'); // Contoh: 'ORA' atau 'HAVAL'
-            $table->string('variant_name'); // Contoh: '8T', 'L5', 'Jolion (HEV)'
+            $table->string('brand'); 
+            $table->string('variant_name'); 
             $table->timestamps();
         });
     }

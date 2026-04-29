@@ -6,6 +6,7 @@ use App\Models\MasterData;
 use App\Models\CarBrand;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB; 
+use App\Models\ActivityLog;
 
 class DashboardController extends Controller
 {
@@ -14,7 +15,7 @@ class DashboardController extends Controller
         $brands = CarBrand::orderBy('id', 'asc')->get();
         $activeBrand = $request->query('brand');
 
-        // <-- TAMBAHAN: Filter utama berdasarkan User yang login -->
+        
         $statsQuery = MasterData::where('user_id', auth()->id());
         
         if ($activeBrand) {
@@ -34,7 +35,7 @@ class DashboardController extends Controller
                 ->distinct()
                 ->count('adjust_working_station');
         } else {
-            // <-- TAMBAHAN: Pasang filter User di query langsung -->
+            
             $totalTrolley = MasterData::where('user_id', auth()->id())
                 ->whereNotNull('nomor_trolley')
                 ->where('nomor_trolley', '!=', '')
@@ -43,7 +44,7 @@ class DashboardController extends Controller
                 ->get()
                 ->count();
 
-            // <-- TAMBAHAN: Pasang filter User di query langsung -->
+          
             $totalStation = MasterData::where('user_id', auth()->id())
                 ->whereNotNull('adjust_working_station')
                 ->where('adjust_working_station', '!=', '')
@@ -59,7 +60,7 @@ class DashboardController extends Controller
 
         $activeBrandNames = $brands->pluck('name')->toArray();
 
-        // <-- TAMBAHAN: Pasang filter User di query distribusi -->
+     
         $brandDistribution = MasterData::where('user_id', auth()->id())
             ->whereIn('car_brand', $activeBrandNames)
             ->selectRaw('car_brand, count(*) as total')
@@ -90,11 +91,16 @@ class DashboardController extends Controller
             ->orderBy('total', 'desc')
             ->get();
 
-        $recentActivities = (clone $statsQuery)
-            ->withTrashed() 
-            ->orderBy('updated_at', 'desc')
-            ->take(5)
-            ->get();
+        $recentActivities = ActivityLog::with('masterData')
+    ->where('user_id', auth()->id())
+    ->when($activeBrand, function ($q) use ($activeBrand) {
+        $q->whereHas('masterData', function ($q2) use ($activeBrand) {
+            $q2->where('car_brand', $activeBrand);
+        });
+    })
+    ->latest()
+    ->take(100)
+    ->get();
 
         $stationTrolleys = (clone $statsQuery)->select('adjust_working_station', 'nomor_trolley')
             ->whereNotNull('adjust_working_station')

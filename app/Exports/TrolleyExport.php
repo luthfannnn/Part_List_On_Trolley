@@ -10,7 +10,6 @@ class TrolleyExport implements FromView, ShouldAutoSize
 {
     protected $dataTrolley, $station, $trolley, $brand;
 
-    // Menangkap data dari Controller (tambah $brand disini)
     public function __construct($dataTrolley, $station, $trolley, $brand = 'ORA')
     {
         $this->dataTrolley = $dataTrolley;
@@ -21,7 +20,6 @@ class TrolleyExport implements FromView, ShouldAutoSize
 
     public function view(): View
     {
-        // Kita lempar $brand ke view export_excel
         return view('trolley.export_excel', [
             'dataTrolley' => $this->dataTrolley,
             'station' => $this->station,

@@ -38,7 +38,7 @@
             <form id="filter-form" action="{{ route('trolley.index') }}" method="GET" class="flex flex-col md:flex-row items-end gap-4">
                 <input type="hidden" name="brand" value="{{ $brand }}">
 
-                <div class="w-full md:w-1/3">
+                <div class="w-full md:w-1/4">
                     <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Pilih Station</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
@@ -47,7 +47,7 @@
                         <select name="station" id="filter-station" class="block w-full" placeholder="-- Semua Station --">
                             <option value="">-- Semua Station --</option>
                             @foreach($listStation as $st)
-                                <option value="{{ $st->adjust_working_station }}" {{ $station == $st->adjust_working_station ? 'selected' : '' }}>
+                                <option value="{{ $st->adjust_working_station }}" {{ request('station') == $st->adjust_working_station ? 'selected' : '' }}>
                                     {{ $st->adjust_working_station }}
                                 </option>
                             @endforeach
@@ -55,7 +55,24 @@
                     </div>
                 </div>
 
-                <div class="w-full md:w-1/3">
+                <div class="w-full md:w-1/4">
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Jenis Trolley</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        </div>
+                        <select name="jenis_trolley" id="filter-jenis" class="block w-full" placeholder="-- Semua Jenis --">
+                            <option value="">-- Semua Jenis --</option>
+                            <option value="STP" {{ request('jenis_trolley') == 'STP' ? 'selected' : '' }}>STP (STP Trolley)</option>
+                            <option value="BT" {{ request('jenis_trolley') == 'BT' ? 'selected' : '' }}>BT (Big Trolley)</option>
+                            <option value="FT" {{ request('jenis_trolley') == 'FT' ? 'selected' : '' }}>FT (Flat Trolley)</option>
+                            {{-- UBAH: Label SP disesuaikan agar mencakup SR --}}
+                            <option value="SP" {{ request('jenis_trolley') == 'SP' ? 'selected' : '' }}>SP / SR (Special Trolley / Rack)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/4">
                     <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Pilih Trolley</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
@@ -64,7 +81,7 @@
                         <select name="nomor_trolley" id="filter-trolley" class="block w-full" placeholder="-- Semua Trolley --">
                             <option value="">-- Semua Trolley --</option>
                             @foreach($listTrolley as $t)
-                                <option value="{{ $t->nomor_trolley }}" {{ $trolley == $t->nomor_trolley ? 'selected' : '' }}>
+                                <option value="{{ $t->nomor_trolley }}" {{ request('nomor_trolley') == $t->nomor_trolley ? 'selected' : '' }}>
                                     {{ $t->nomor_trolley }} ({{ $t->total_item }} item)
                                 </option>
                             @endforeach
@@ -73,12 +90,12 @@
                 </div>
 
                 <div class="w-full md:w-auto flex space-x-2">
-                    <button type="submit" class="bg-[#C8102E] text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-red-800 transition-colors shadow-sm w-full md:w-auto">
+                    <button type="submit" class="bg-[#C8102E] whitespace-nowrap text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-red-800 transition-colors shadow-sm w-full md:w-auto">
                         Tampilkan Data
                     </button>
                     
-                    @if(request('station') || request('nomor_trolley'))
-                        <a href="{{ route('trolley.index', ['brand' => $brand]) }}" id="btn-reset" class="bg-gray-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-600 transition-colors shadow-sm text-center flex items-center justify-center">
+                    @if(request('station') || request('nomor_trolley') || request('jenis_trolley'))
+                        <a href="{{ route('trolley.index', ['brand' => $brand]) }}" id="btn-reset" class="bg-gray-500 whitespace-nowrap text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-600 transition-colors shadow-sm text-center flex items-center justify-center">
                             Reset
                         </a>
                     @endif
@@ -93,16 +110,17 @@
             @if(count($dataTrolley) > 0)
                 <div class="flex items-center space-x-3">
                     <span class="text-sm text-gray-500 mr-2">
-                        Export {{ request('nomor_trolley') ? request('nomor_trolley') : (request('station') ? 'Semua (' . request('station') . ')' : 'Semua Data') }}:
+                        {{-- UBAH: Logika teks untuk menampilkan "SP/SR" jika yang dipilih adalah SP --}}
+                        Export {{ request('nomor_trolley') ? request('nomor_trolley') : (request('jenis_trolley') ? 'Jenis ' . (request('jenis_trolley') == 'SP' ? 'SP/SR' : request('jenis_trolley')) : (request('station') ? 'Semua (' . request('station') . ')' : 'Semua Data')) }}:
                     </span>
 
-                    <a href="{{ route('trolley.export.excel', ['station' => request('station'), 'nomor_trolley' => request('nomor_trolley'), 'brand' => $brand]) }}" 
+                    <a href="{{ route('trolley.export.excel', ['station' => request('station'), 'nomor_trolley' => request('nomor_trolley'), 'jenis_trolley' => request('jenis_trolley'), 'brand' => $brand]) }}" 
                        class="flex items-center justify-center gap-2 bg-[#00674f] text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity shadow-sm" title="Export ke Excel">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                         Excel
                     </a>
 
-                    <a href="{{ route('trolley.export.pdf', ['station' => request('station'), 'nomor_trolley' => request('nomor_trolley'), 'brand' => $brand]) }}" 
+                    <a href="{{ route('trolley.export.pdf', ['station' => request('station'), 'nomor_trolley' => request('nomor_trolley'), 'jenis_trolley' => request('jenis_trolley'), 'brand' => $brand]) }}" 
                        class="flex items-center justify-center gap-2 bg-[#C8102E] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-800 transition-colors shadow-sm" title="Export ke PDF">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         PDF
@@ -119,7 +137,7 @@
                         <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Part Name</th>
                         <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Rack</th>
                         <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Type</th>
-                        <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Box Qty</th>
+                        <th rowspan="2" class="px-4 py-3 border-r text-center text-xs font-bold text-gray-700 uppercase tracking-wider">QTY IN TROLLEY</th>
                         
                         {{-- CEK APAKAH ADA MODEL, LALU BUAT COLSPAN SESUAI JUMLAH MODELNYA --}}
                         @php $countHeaders = count($dynamicHeaders); @endphp
@@ -146,7 +164,7 @@
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r text-left">{{ $item->part_name }}</td>
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->rack }}</td>
                             <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->packaging_type }}</td>
-                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->box_qty }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 border-r">{{ $item->qty_in_trolley }}</td>
                             
                             {{-- LOOPING ISI/VALUE DINAMIS DARI JSON --}}
                             @if($countHeaders > 0)
@@ -160,10 +178,9 @@
                             @endif
                         </tr>
                     @empty
-                        {{-- INI DIA YANG MEMBUAT ERROR TADI (sebelumnya tidak pakai tag empty) --}}
                         <tr>
                             <td colspan="10" class="px-6 py-10 text-center text-sm text-gray-500">
-                                Silakan pilih <b>Station</b> dan <b>Trolley</b> di atas untuk menampilkan data.
+                                Silakan gunakan filter di atas untuk menampilkan data.
                             </td>
                         </tr>
                     @endforelse
@@ -209,21 +226,30 @@
             }
 
             const stationSelect = document.getElementById('filter-station');
+            const jenisSelect = document.getElementById('filter-jenis'); // TAMBAHAN
             const trolleySelect = document.getElementById('filter-trolley');
             const brandInput = document.querySelector('input[name="brand"]');
 
-            if (stationSelect && trolleySelect) {
+            if (stationSelect && trolleySelect && jenisSelect) {
                 let tomStation = new TomSelect(stationSelect, { create: false, allowEmptyOption: true, dropdownParent: 'body' });
+                let tomJenis = new TomSelect(jenisSelect, { create: false, allowEmptyOption: true, dropdownParent: 'body' }); // TAMBAHAN
                 let tomTrolley = new TomSelect(trolleySelect, { create: false, allowEmptyOption: true, dropdownParent: 'body' });
 
-                tomStation.on('change', function(value) {
-                    const station = value;
+                
+                function updateTrolleys() {
+                    const station = tomStation.getValue();
+                    const jenis = tomJenis.getValue();
                     const brand = brandInput ? brandInput.value : 'ORA';
 
                     tomTrolley.clear(); tomTrolley.clearOptions();
                     tomTrolley.addOption({value: '', text: 'Loading data...'}); tomTrolley.setValue('');
 
-                    fetch(`/manajemen-trolley/get-trolleys?brand=${brand}&station=${station}`)
+                    const safeBrand = encodeURIComponent(brand);
+                    const safeStation = encodeURIComponent(station);
+                    const safeJenis = encodeURIComponent(jenis);
+
+            
+                    fetch(`/manajemen-trolley/get-trolleys?brand=${safeBrand}&station=${safeStation}&jenis_trolley=${safeJenis}`)
                         .then(response => response.json())
                         .then(data => {
                             tomTrolley.clear(); tomTrolley.clearOptions();
@@ -237,7 +263,11 @@
                             tomTrolley.clearOptions();
                             tomTrolley.addOption({value: '', text: '-- Semua Trolley --'});
                         });
-                });
+                }
+
+                
+                tomStation.on('change', updateTrolleys);
+                tomJenis.on('change', updateTrolleys);
             }
         });
     </script>

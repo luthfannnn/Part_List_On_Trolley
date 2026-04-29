@@ -14,7 +14,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 @php
                     $fields = [
-                        'part_number', 'part_name', 'rack', 'packaging_type', 'box_qty', 
+                        'part_number', 'part_name', 'rack', 'packaging_type', 'qty_in_trolley', 
                         'part_name_china', 'packaging_size', 
                         'snp', 'line_side_capacity', 'part_category', 'packaging', 'model', 'co_unq', 
                         'color_code', 'color_name', 'handling_method', 'supply_method', 'usage_qty', 
@@ -24,25 +24,27 @@
 
                 @foreach ($fields as $field)
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">{{ str_replace('_', ' ', $field) }}</label>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">
+    {{ $field === 'qty_in_trolley' ? 'QTY IN TROLLEY' : str_replace('_', ' ', $field) }}
+</label>
                         
-                        {{-- Jika field adalah adjust_working_station, jadikan Select Dropdown --}}
+                        {{-- Jika field adalah adjust_working_station, gunakan Datalist --}}
                         @if ($field === 'adjust_working_station')
-                            <select name="{{ $field }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E] text-sm">
-                                <option value="">-- Pilih Station --</option>
+                            <input list="station_list" name="{{ $field }}" value="{{ old($field) }}" placeholder="-- Pilih atau Ketik Station --" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E] text-sm">
+                            <datalist id="station_list">
                                 @foreach($adjustStations as $station)
-                                    <option value="{{ $station }}" {{ old($field) == $station ? 'selected' : '' }}>{{ $station }}</option>
+                                    <option value="{{ $station }}">
                                 @endforeach
-                            </select>
+                            </datalist>
 
-                        {{-- Jika field adalah nomor_trolley, jadikan Select Dropdown --}}
+                        {{-- Jika field adalah nomor_trolley, gunakan Datalist --}}
                         @elseif ($field === 'nomor_trolley')
-                            <select name="{{ $field }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E] text-sm">
-                                <option value="">-- Pilih Trolley --</option>
+                            <input list="trolley_list" name="{{ $field }}" value="{{ old($field) }}" placeholder="-- Pilih atau Ketik Trolley --" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E] text-sm">
+                            <datalist id="trolley_list">
                                 @foreach($nomorTrolleys as $trolley)
-                                    <option value="{{ $trolley }}" {{ old($field) == $trolley ? 'selected' : '' }}>{{ $trolley }}</option>
+                                    <option value="{{ $trolley }}">
                                 @endforeach
-                            </select>
+                            </datalist>
 
                         {{-- Sisanya biarkan jadi Input Text biasa --}}
                         @else
@@ -61,7 +63,8 @@
                             <div>
                                 <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">{{ $header->variant_name }}</label>
                                 {{-- Default value diisi '-' --}}
-                                <input type="text" name="{{ $header->variant_name }}" value="{{ old($header->variant_name, '-') }}" 
+                                <input type="text" name="dynamic_models[{{ $header->variant_name }}]" 
+                                       value="{{ old('dynamic_models.' . $header->variant_name, '-') }}"
                                        class="w-full border-gray-300 rounded-lg shadow-sm focus:border-[#C8102E] focus:ring-[#C8102E] text-sm">
                             </div>
                         @endforeach

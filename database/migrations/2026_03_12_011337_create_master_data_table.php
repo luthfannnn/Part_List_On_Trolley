@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('supply_method')->nullable();
             $table->string('usage_qty')->nullable();
             
-            // INI KUNCI FLEKSIBILITASNYA: Tipe data JSON untuk menyimpan berapapun custom headernya
+            
             $table->json('model_usages')->nullable(); 
 
             $table->string('multi_usage_station')->nullable();

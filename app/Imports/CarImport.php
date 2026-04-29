@@ -6,7 +6,7 @@ use App\Models\MasterData;
 use App\Models\CarVariant;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithCustomCsvSettings;
-use Illuminate\Support\Facades\Auth; // <-- Pastikan class Auth di-import
+use Illuminate\Support\Facades\Auth; 
 
 class CarImport implements ToModel, WithCustomCsvSettings
 {
@@ -16,7 +16,6 @@ class CarImport implements ToModel, WithCustomCsvSettings
     private $dynamicHeaders = [];
     private $expectedHeaders = [];
 
-    // TANGKAP $delimiter DARI CONTROLLER
     public function __construct($carBrand = 'ORA', $delimiter = ';')
     {
         $this->carBrand = $carBrand;
@@ -37,7 +36,7 @@ class CarImport implements ToModel, WithCustomCsvSettings
             
             $columnsEnd = [
                 'multi_usage_station', 'adjust_working_station', 'nomor_trolley', 'rack',
-                'packaging_type', 'box_qty'
+                'packaging_type', 'qty_in_trolley' // 
             ];
 
             $this->expectedHeaders = array_merge($columnsStart, $this->dynamicHeaders, $columnsEnd);
@@ -46,7 +45,8 @@ class CarImport implements ToModel, WithCustomCsvSettings
                 $actualColumn = trim($row[$index] ?? ''); 
                 
                 if (strtolower($actualColumn) !== strtolower($expectedColumn)) {
-                    throw new \Exception("Format file tidak sesuai! Kolom yang diharapkan: '{$expectedColumn}', tapi ditemukan: '{$actualColumn}'. Mohon sesuaikan dengan template CSV.");
+                   
+                    throw new \Exception("Format file tidak sesuai! Kolom yang diharapkan: '{$expectedColumn}', tapi ditemukan: '{$actualColumn}'. Pastikan Anda menggunakan file hasil download template terbaru.");
                 }
             }
 
@@ -75,7 +75,7 @@ class CarImport implements ToModel, WithCustomCsvSettings
         $idx = $endDynamicIndex; 
 
         return new MasterData([
-            'user_id'                => Auth::id(), // <-- TAMBAHKAN INI! Supaya data yg masuk ada KTP-nya
+            'user_id'                => Auth::id(), 
             'car_brand'              => $this->carBrand, 
             'part_number'            => $row[0],
             'part_name_china'        => $row[1],
@@ -98,13 +98,11 @@ class CarImport implements ToModel, WithCustomCsvSettings
             'nomor_trolley'          => $row[$idx++] ?? null,
             'rack'                   => $row[$idx++] ?? null,
             'packaging_type'         => $row[$idx++] ?? null,
-            'box_qty'                => $row[$idx++] ?? null,
+            'qty_in_trolley'         => $row[$idx++] ?? null, 
         ]);
     }
 
-    // ==========================================================
-    // PAKAI DELIMITER DINAMIS YANG DIDETEKSI CONTROLLER
-    // ==========================================================
+    
     public function getCsvSettings(): array
     {
         return [

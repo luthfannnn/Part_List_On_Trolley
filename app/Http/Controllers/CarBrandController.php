@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\CarBrand;
-use App\Models\MasterData; // <-- Wajib dipanggil
-use App\Models\CarVariant; // <-- Wajib dipanggil
+use App\Models\MasterData; 
+use App\Models\CarVariant; 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB; // Jangan lupa import ini
+use Illuminate\Support\Facades\DB; 
 
 class CarBrandController extends Controller
 {
@@ -27,13 +27,13 @@ class CarBrandController extends Controller
     $brandName = $brand->name;
 
     DB::transaction(function () use ($brand, $brandName) {
-        // 1. HAPUS OTOMATIS semua Part/Data Master
+        
         MasterData::where('car_brand', $brandName)->delete();
 
-        // 2. HAPUS OTOMATIS semua kolom varian
+       
         CarVariant::where('brand', $brandName)->delete();
 
-        // 3. Hapus nama Brand-nya
+        
         $brand->delete();
     });
 

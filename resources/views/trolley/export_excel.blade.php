@@ -2,10 +2,10 @@
     {{-- Lakukan looping persis seperti di PDF --}}
     @foreach ($dataTrolley as $trolleyNumber => $items)
         @php
-            // 1. Ambil nama station asli terlebih dahulu
+            
             $rawStation = trim(strtoupper($items->first()->adjust_working_station ?? $station));
             
-            // 2. Terapkan Kamus Singkatan (Mapping) agar sama dengan PDF
+            
             $stationMap = [
                 'DASHBOARD SUB-ASSEMBLY LINE 01' => 'DASH SUB-ASSY 01',
                 'DASHBOARD SUB-ASSEMBLY LINE 02' => 'DASH SUB-ASSY 02',
@@ -21,11 +21,9 @@
                 'REAR BUMPER SUB-ASSEMBLY LINE 01'    => 'SA RR BUMPER 01',
                 'REAR SUSPENSION SUB-ASSEMBLY LINE 01'  => 'SA FR SUS 02', 
             ];
-
-            // 3. Dapatkan nama pendeknya
+            
             $shortStation = $stationMap[$rawStation] ?? $rawStation;
             
-            // 4. Hitung jumlah header dinamis untuk colspan di Excel
             $countHeaders = isset($dynamicHeaders) ? count($dynamicHeaders) : 0;
         @endphp
 
@@ -71,7 +69,7 @@
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">PART NAME</th>
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">RACK</th>
                 <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">TYPE</th>
-                <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">BOX QTY</th>
+                <th rowspan="2" style="border: 1px solid #000000; font-weight: bold; text-align: center; vertical-align: middle;">QTY IN TROLLEY</th>
                 
                 {{-- COLSPAN DINAMIS SESUAI JUMLAH MODEL --}}
                 <th colspan="{{ $countHeaders > 0 ? $countHeaders : 1 }}" style="border: 1px solid #000000; font-weight: bold; text-align: center;">Part Usage / Unit</th>
@@ -98,7 +96,7 @@
                     <td style="border: 1px solid #000000; vertical-align: middle;">{{ $item->part_name }}</td>
                     <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->rack ?: '-' }}</td>
                     <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->packaging_type }}</td>
-                    <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->box_qty }}</td>
+                    <td style="border: 1px solid #000000; text-align: center; vertical-align: middle;">{{ $item->qty_in_trolley }}</td> {{-- <-- UBAH DI SINI --}}
                     
                     {{-- LOOPING DATA KAPASITAS DARI JSON --}}
                     @if($countHeaders > 0)

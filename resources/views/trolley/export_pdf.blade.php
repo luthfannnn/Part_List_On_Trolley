@@ -10,7 +10,7 @@
         }
         body {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             color: #000;
         }
         .header-table {
@@ -28,10 +28,10 @@
             letter-spacing: 1px;
         }
         .station-sub {
-            font-size: 10px;
+            font-size: 16px;
             font-weight: bold;
-            margin-top: 8px;
-            margin-bottom: 15px;
+            margin-top: 17px;
+            margin-bottom: 7px;
         }
         
         .station-trolley-row {
@@ -60,7 +60,7 @@
             border: 1px solid #000;
             padding: 6px 4px;
             text-align: center;
-            vertical-align: middle;
+            vertical-align: middle; 
         }
         .data-table th {
             font-weight: bold;
@@ -68,6 +68,7 @@
         .text-left {
             text-align: left !important;
             padding-left: 8px !important;
+            line-height: 1.3; 
         }
         .logo-container {
             text-align: right;
@@ -107,10 +108,10 @@
     @foreach ($dataTrolley as $namaTrolley => $items)
 
         @php
-            // 1. Ambil nama station asli terlebih dahulu
+            $isSTP = str_contains(strtoupper($namaTrolley), 'STP');
+        
             $rawStation = trim(strtoupper($items->first()->adjust_working_station ?? $station));
             
-            // 2. Terapkan Kamus Singkatan UNTUK JUDUL STATION DI PDF
             $stationMap = [
                 'DASHBOARD SUB-ASSEMBLY LINE 01' => 'DASH SUB-ASSY 01',
                 'DASHBOARD SUB-ASSEMBLY LINE 02' => 'DASH SUB-ASSY 02',
@@ -127,10 +128,8 @@
                 'REAR SUSPENSION SUB-ASSEMBLY LINE 01'  => 'SA FR SUS 02', 
             ];
 
-            // Ini yang akan dicetak sebagai JUDUL di atas kertas (Misal: "FINISHING")
             $shortStation = $stationMap[$rawStation] ?? $rawStation;
             
-            // 3. Kamus Singkatan KHUSUS NOMOR TROLLEY
             $singkatanTrolley = [
                 'FINISHING'  => 'FIN',
                 'FRONT AXLE' => 'FA',
@@ -139,25 +138,17 @@
                 'REAR AXLE'  => 'RA'
             ];
 
-            // Ini yang akan dicetak sebagai teks nomor di sebelah kanan kertas
             $displayTrolleyName = strtoupper($namaTrolley);
             
-            // Cek apakah nama trolley diawali dengan nama station yang panjang
             foreach ($singkatanTrolley as $panjang => $pendek) {
                 if (str_starts_with($displayTrolleyName, $panjang)) {
-                    // Ubah "FINISHING-BT1" menjadi "FIN-BT1", dsb
                     $displayTrolleyName = substr_replace($displayTrolleyName, $pendek, 0, strlen($panjang));
                     break;
                 }
             }
 
-            // 4. BUAT ISI BARCODE (Gabungan Judul Station + Teks Trolley Singkat)
             $barcodeGabungan = $shortStation . $displayTrolleyName;
-            
-            // Hapus spasi agar garis barcode lebih rapi
             $barcodeText = str_replace(' ', '', $barcodeGabungan);
-            
-            // 5. Hitung jumlah header dinamis untuk colspan
             $countHeaders = count($dynamicHeaders);
         @endphp
         
@@ -178,7 +169,6 @@
                 <td style="width: 75%;" class="station-trolley-row">
                     <img src="data:image/png;base64,{{ DNS1D::getBarcodePNG($barcodeText, 'C128', 1, 35) }}" alt="barcode" style="max-width: 100%; height: 35px; margin-bottom: 5px;">
                 </td>
-                {{-- Di sini perubahannya: memanggil $displayTrolleyName, bukan $namaTrolley --}}
                 <td style="width: 25%;" class="station-trolley-row trolley-number">
                     {{ $displayTrolleyName }}
                 </td>
@@ -188,13 +178,17 @@
         <table class="data-table">
             <thead>
                 <tr>
-                    <th rowspan="2" style="width: 15%;">PART NUMBER</th>
-                    <th rowspan="2" style="width: 25%;">PART NAME</th>
+                    <th rowspan="2" style="width: 13%;">PART NUMBER</th>
+                    <th rowspan="2" style="width: 32%;">PART NAME</th> 
                     <th rowspan="2" style="width: 8%;">RACK</th>
-                    <th rowspan="2" style="width: 14%;">TYPE</th>
-                    <th rowspan="2" style="width: 8%;">BOX QTY</th>
+                    <th rowspan="2" style="width: 10%;">TYPE</th>
                     
-                    {{-- COLSPAN SESUAI JUMLAH MODEL YANG ADA --}}
+                    @if($countHeaders > 2)
+                        <th rowspan="2" style="width: 9%;">QTY IN<br>TROLLEY</th>
+                    @else
+                        <th rowspan="2" style="width: 9%; white-space: nowrap;">QTY IN TROLLEY</th>
+                    @endif
+                    
                     @if($countHeaders > 0)
                         <th colspan="{{ $countHeaders }}">Part Usage / Unit</th>
                     @else
@@ -202,31 +196,46 @@
                     @endif
                 </tr>
                 
-                {{-- LOOPING NAMA MODEL (HEADER DINAMIS) --}}
                 @if($countHeaders > 0)
                     <tr>
                         @foreach($dynamicHeaders as $header)
                             @php
-                                // Trik agar teks yang ada di dalam kurung otomatis turun ke bawah (Enter)
                                 $namaHeader = str_replace([' (', '('], ['<br>(', '<br>('], $header->variant_name);
+                                $fontSize = $countHeaders > 2 ? '10px' : '11px';
                             @endphp
-                            
-                            {{-- Lebar dibagi rata --}}
-                            <th style="width: {{ 30 / $countHeaders }}%;">{!! $namaHeader !!}</th>
+                            <th style="width: {{ 28 / $countHeaders }}%; font-size: {{ $fontSize }}; padding: 4px 2px;">{!! $namaHeader !!}</th>
                         @endforeach
                     </tr>
                 @endif
             </thead>
             <tbody>
-                @foreach ($items as $item)
+                @php
+                    
+                    if ($isSTP) {
+                        
+                        $sortedItems = $items->sortBy([
+                            ['rack', 'asc'],
+                            ['qty_in_trolley', 'desc'] 
+                        ]); 
+                    } else {
+                        $sortedItems = $items->sortBy([
+                            ['rack', 'asc'],
+                            ['part_name', 'asc']
+                        ]);
+                    }
+                @endphp
+
+                @foreach ($sortedItems as $item)
                     <tr>
                         <td>{{ $item->part_number }}</td>
                         <td class="text-left">{{ $item->part_name }}</td>
-                        <td>{{ $item->rack ?: '-' }}</td>
-                        <td>{{ $item->packaging_type }}</td>
-                        <td>{{ $item->box_qty }}</td>
                         
-                        {{-- LOOPING DATA KAPASITAS DARI JSON --}}
+                        {{-- Kolom Rack dan Type sekarang disamakan untuk semua jenis troli --}}
+                        <td>{{ $item->rack ?: '-' }}</td>
+                        <td>{{ $item->packaging_type ?: '-' }}</td>
+                        
+                        <td>{{ $item->qty_in_trolley ?: '-' }}</td>
+                        
                         @if($countHeaders > 0)
                             @foreach($dynamicHeaders as $header)
                                 @php

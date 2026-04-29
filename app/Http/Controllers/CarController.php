@@ -6,16 +6,14 @@ use App\Models\MasterData;
 use App\Models\CarVariant; 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Maatwebsite\Excel\Facades\Excel; 
+use Maatwebsite\Excel\Facades\Excel;
+use App\Models\ActivityLog;
 
 class CarController extends Controller
 {
-    // =========================================================
-    // TAMPILAN HALAMAN UTAMA & TABEL
-    // =========================================================
+    
     public function index(Request $request)
     {
-        // Asumsi: CarBrand itu data global (bisa dilihat semua user)
         $brands = \App\Models\CarBrand::orderBy('id', 'asc')->get();
         
         $activeBrand = $request->query('brand');
@@ -25,14 +23,13 @@ class CarController extends Controller
 
         $search = $request->query('search');
         
-        // <-- TAMBAHAN: Filter berdasarkan user yang login -->
         $query = MasterData::query()
                     ->where('user_id', auth()->id()) 
                     ->where('car_brand', $activeBrand);
 
         $dynamicHeaders = CarVariant::where('brand', $activeBrand)->orderBy('id', 'asc')->get();
 
-        // <-- TAMBAHAN: Filter berdasarkan user yang login -->
+        
         $stations = MasterData::where('user_id', auth()->id())
                              ->where('car_brand', $activeBrand)
                              ->select('adjust_working_station')
@@ -42,7 +39,6 @@ class CarController extends Controller
                              ->orderBy('adjust_working_station')
                              ->pluck('adjust_working_station');
 
-        // <-- TAMBAHAN: Filter berdasarkan user yang login -->
         $trolleyQuery = MasterData::where('user_id', auth()->id())
                                  ->where('car_brand', $activeBrand)
                                  ->whereNotNull('nomor_trolley')
@@ -80,9 +76,7 @@ class CarController extends Controller
         return view('data-master.index', compact('dataMaster', 'stations', 'listTrolley', 'activeBrand', 'dynamicHeaders', 'brands'));
     }
     
-    // =========================================================
-    // FUNGSI UNTUK DOWNLOAD TEMPLATE CSV DINAMIS
-    // =========================================================
+    
     public function downloadTemplate(Request $request)
     {
         $brand = $request->query('brand', 'ORA');
@@ -104,7 +98,7 @@ class CarController extends Controller
 
         $columnsEnd = [
             'multi_usage_station', 'adjust_working_station', 'nomor_trolley', 'rack',
-            'packaging_type', 'box_qty'
+            'packaging_type', 'qty_in_trolley'
         ];
 
         $columns = array_merge($columnsStart, $dynamicHeaders, $columnsEnd);
@@ -119,9 +113,6 @@ class CarController extends Controller
         return response()->stream($callback, 200, $headers);
     }
     
-    // =========================================================
-    // FUNGSI UNTUK IMPORT EXCEL/CSV DENGAN AUTO-DETECT DELIMITER
-    // =========================================================
     public function import(Request $request)
     {
         set_time_limit(0); 
@@ -146,7 +137,6 @@ class CarController extends Controller
                 $delimiter = ';';
             }
 
-            // NANTI KITA JUGA HARUS UPDATE FILE INI YA
             Excel::import(new \App\Imports\CarImport($request->car_brand, $delimiter), $file);
             
             return redirect()->route('data-master.index', ['brand' => $request->car_brand])
@@ -156,41 +146,54 @@ class CarController extends Controller
         }
     }
 
-    // =========================================================
-    // FUNGSI UNTUK HAPUS SEMUA DATA BERDASARKAN BRAND
-    // =========================================================
+    
     public function destroyAll(Request $request)
-    {
-        $brand = $request->input('brand', 'ORA');
-        // <-- TAMBAHAN: Hanya hapus data punya dia sendiri -->
-        MasterData::where('user_id', auth()->id())->where('car_brand', $brand)->delete();
-        
-        return redirect()->route('data-master.index', ['brand' => $brand])
-                         ->with('success', 'Semua data Master ' . $brand . ' berhasil dikosongkan!');
+{
+    $brand = $request->input('brand', 'ORA');
+    $userId = auth()->id();
+
+    $masterDataIds = MasterData::withTrashed()
+                               ->where('user_id', $userId)
+                               ->where('car_brand', $brand)
+                               ->pluck('id');
+
+    if ($masterDataIds->isNotEmpty()) {
+        ActivityLog::whereIn('master_data_id', $masterDataIds)->forceDelete();
     }
 
-    // =========================================================
-    // FUNGSI UNTUK HAPUS 1 DATA
-    // =========================================================
+    MasterData::withTrashed()
+              ->where('user_id', $userId)
+              ->where('car_brand', $brand)
+              ->forceDelete(); 
+    
+
+    return redirect()->route('data-master.index', ['brand' => $brand])
+                     ->with('success', 'Semua data Master ' . $brand . ' berhasil dikosongkan!');
+}
+
     public function destroy($id)
     {
-        // <-- TAMBAHAN: Pastikan id ini milik user yang lagi login -->
         $item = MasterData::where('user_id', auth()->id())->findOrFail($id);
         $brand = $item->car_brand;
+
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'master_data_id' => $item->id,
+            'field' => 'deleted',             
+            'old_value' => $item->part_name,  
+            'new_value' => '-'
+        ]);
+
         $item->delete();
         
         return redirect()->route('data-master.index', ['brand' => $brand])->with('success', 'Data berhasil dihapus!');
     }
 
-    // =========================================================
-    // FUNGSI AJAX UNTUK DROPDOWN
-    // =========================================================
     public function getTrolleys(Request $request)
     {
         $brand = $request->brand ?? 'ORA';
         $station = $request->station;
 
-        // <-- TAMBAHAN: Filter berdasarkan user -->
         $query = MasterData::where('user_id', auth()->id())
                           ->where('car_brand', $brand)
                           ->select('nomor_trolley', DB::raw('count(*) as total_item'))
@@ -212,7 +215,6 @@ class CarController extends Controller
     {
         $brand = $request->brand;
         
-        // <-- TAMBAHAN: Filter berdasarkan user -->
         $stations = MasterData::where('user_id', auth()->id())
                             ->where('car_brand', $brand)
                             ->select('adjust_working_station')
@@ -225,24 +227,26 @@ class CarController extends Controller
         return response()->json($stations);
     }
 
-    // =========================================================
-    // FUNGSI UNTUK MENAMPILKAN HALAMAN TAMBAH DATA (CREATE)
-    // =========================================================
     public function create(Request $request)
     {
         $activeBrand = $request->query('brand', 'ORA'); 
         $dynamicHeaders = CarVariant::where('brand', $activeBrand)->orderBy('id', 'asc')->get();
 
-        // <-- TAMBAHAN: Hanya ambil station & trolley dari datanya sendiri -->
-        $adjustStations = MasterData::where('user_id', auth()->id())->whereNotNull('adjust_working_station')->distinct()->pluck('adjust_working_station');
-        $nomorTrolleys = MasterData::where('user_id', auth()->id())->whereNotNull('nomor_trolley')->distinct()->pluck('nomor_trolley');
+        $adjustStations = MasterData::where('user_id', auth()->id())
+                            ->where('car_brand', $activeBrand) 
+                            ->whereNotNull('adjust_working_station')
+                            ->distinct()
+                            ->pluck('adjust_working_station');
+
+        $nomorTrolleys = MasterData::where('user_id', auth()->id())
+                            ->where('car_brand', $activeBrand) 
+                            ->whereNotNull('nomor_trolley')
+                            ->distinct()
+                            ->pluck('nomor_trolley');
 
         return view('data-master.create', compact('activeBrand', 'dynamicHeaders', 'adjustStations', 'nomorTrolleys'));
     }
 
-    // =========================================================
-    // FUNGSI UNTUK MENYIMPAN DATA BARU (STORE)
-    // =========================================================
     public function store(Request $request)
     {
         $request->validate([
@@ -253,61 +257,110 @@ class CarController extends Controller
         $brand = $request->car_brand;
         $dynamicHeaders = CarVariant::where('brand', $brand)->pluck('variant_name')->toArray();
 
+        $inputModels = $request->input('dynamic_models', []);
+
         $modelUsages = [];
         foreach ($dynamicHeaders as $headerName) {
-            $val = $request->input($headerName, '-');
+            $val = isset($inputModels[$headerName]) ? $inputModels[$headerName] : '-';
             $modelUsages[$headerName] = (is_numeric($val)) ? (int)$val : ($val === '' ? '-' : $val);
         }
 
-        $dataToStore = $request->except(array_merge($dynamicHeaders, ['_token']));
+        $dataToStore = $request->except(['_token', 'dynamic_models']);
         $dataToStore['model_usages'] = $modelUsages;
         
-        // <-- TAMBAHAN PALING PENTING: Masukkan KTP User! -->
         $dataToStore['user_id'] = auth()->id();
 
-        MasterData::create($dataToStore);
+        $newItem = MasterData::create($dataToStore);
+        
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'master_data_id' => $newItem->id, 
+            'field' => 'created',             
+            'old_value' => '-',
+            'new_value' => 'New Part Added'
+        ]);
         
         return redirect()->route('data-master.index', ['brand' => $brand])->with('success', 'Data baru berhasil ditambahkan!');
     }
 
-    // =========================================================
-    // FUNGSI UNTUK MENAMPILKAN HALAMAN EDIT
-    // =========================================================
     public function edit($id)
-    {
-        // <-- TAMBAHAN: Pastikan dia hanya bisa edit datanya sendiri -->
-        $item = MasterData::where('user_id', auth()->id())->findOrFail($id);
-        $activeBrand = $item->car_brand; 
-        
-        $dynamicHeaders = CarVariant::where('brand', $activeBrand)->orderBy('id', 'asc')->get();
+{
+    $item = MasterData::where('user_id', auth()->id())->findOrFail($id);
+    $activeBrand = $item->car_brand; 
+    
+    $dynamicHeaders = CarVariant::where('brand', $activeBrand)
+                        ->orderBy('id', 'asc')
+                        ->get();
 
-        return view('data-master.edit', compact('item', 'activeBrand', 'dynamicHeaders'));
-    }
+    $stations = MasterData::where('user_id', auth()->id())
+                    ->where('car_brand', $activeBrand)
+                    ->whereNotNull('adjust_working_station')
+                    ->where('adjust_working_station', '!=', '')
+                    ->distinct()
+                    ->orderBy('adjust_working_station')
+                    ->pluck('adjust_working_station');
 
-    // =========================================================
-    // FUNGSI UNTUK MENYIMPAN PERUBAHAN (UPDATE)
-    // =========================================================
-    public function update(Request $request, $id)
-    {
-        $request->validate(['part_number' => 'required']);
+    $listTrolley = MasterData::where('user_id', auth()->id())
+                    ->where('car_brand', $activeBrand)
+                    ->whereNotNull('nomor_trolley')
+                    ->where('nomor_trolley', '!=', '')
+                    ->distinct()
+                    ->orderBy('nomor_trolley')
+                    ->get();
 
-        // <-- TAMBAHAN: Pastikan dia hanya bisa update datanya sendiri -->
-        $item = MasterData::where('user_id', auth()->id())->findOrFail($id);
-        $brand = $item->car_brand;
+    return view('data-master.edit', compact(
+        'item',
+        'activeBrand',
+        'dynamicHeaders',
+        'stations',
+        'listTrolley'
+    ));
+}
 
-        $dynamicHeaders = CarVariant::where('brand', $brand)->pluck('variant_name')->toArray();
+public function update(Request $request, $id)
+{
+    $item = MasterData::where('user_id', auth()->id())->findOrFail($id);
 
-        $modelUsages = [];
-        foreach ($dynamicHeaders as $headerName) {
-            $val = $request->input($headerName, '-');
-            $modelUsages[$headerName] = (is_numeric($val)) ? (int)$val : ($val === '' ? '-' : $val);
+    $oldData = $item->getOriginal();
+
+    $dataToUpdate = $request->except(['_token', '_method', 'dynamic_models']);
+
+    foreach ($dataToUpdate as $field => $newValue) {
+        if (in_array($field, ['_method'])) continue;
+
+        $oldValue = $oldData[$field] ?? null;
+
+        if ((string)$oldValue !== (string)$newValue) {
+            ActivityLog::create([
+                'user_id' => auth()->id(),
+                'master_data_id' => $item->id,
+                'field' => $field,
+                'old_value' => $oldValue,
+                'new_value' => $newValue,
+            ]);
         }
-
-        $dataToUpdate = $request->except(array_merge($dynamicHeaders, ['_token', '_method']));
-        $dataToUpdate['model_usages'] = $modelUsages;
-
-        $item->update($dataToUpdate);
-        
-        return redirect()->route('data-master.index', ['brand' => $brand])->with('success', 'Data berhasil diperbarui!');
     }
+
+    $inputModels = $request->input('dynamic_models', []);
+    $oldModels = $item->model_usages ?? [];
+
+    foreach ($inputModels as $key => $val) {
+        $oldVal = $oldModels[$key] ?? null;
+
+        if ((string)$oldVal !== (string)$val) {
+            ActivityLog::create([
+                'user_id' => auth()->id(),
+                'master_data_id' => $item->id,
+                'field' => 'model_' . $key,
+                'old_value' => $oldVal,
+                'new_value' => $val,
+            ]);
+        }
+    }
+
+    $item->update($dataToUpdate);
+
+    return redirect()->route('data-master.index', ['brand' => $item->car_brand])
+        ->with('success', 'Data berhasil diperbarui!');
+}
 }

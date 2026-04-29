@@ -15,7 +15,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Insert otomatis ORA dan HAVAL sebagai awalan
         DB::table('car_brands')->insert([
             ['name' => 'ORA', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'HAVAL', 'created_at' => now(), 'updated_at' => now()],
